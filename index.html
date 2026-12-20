@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <!-- SEO Meta Tags -->
+  <title>Free Image Upscaler – Increase Image Resolution Online</title>
+  <meta name="description" content="Free online image upscaler. Increase image resolution and improve quality using browser-based upscaling. No uploads, 100% private. Supports JPG, PNG, WEBP.">
+  <meta name="keywords" content="image upscaler, upscale image, increase image resolution, image enhancer, photo upscaler, free upscaler, AI upscale">
+  <meta name="author" content="ImageUpscaler">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="Free Image Upscaler – Increase Image Resolution Online">
+  <meta property="og:description" content="Increase image resolution and improve quality using browser-based upscaling. No uploads, 100% private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/upscaler">
+  <meta property="og:image" content="https://example.com/og-upscaler.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://example.com/upscaler">
+  <!-- Responsive & performance hints -->
+  <meta name="theme-color" content="#0d6efd">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- LAYOUT ----- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      flex: 1;
+    }
+
+    /* ----- HEADER ----- */
+    header {
+      text-align: center;
+      padding: 1.5rem 0 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 700px;
+      margin: 0.5rem auto 0;
+    }
+
+    /* ----- AD SPACES (Google AdSense ready) ----- */
+    .ad-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      margin: 1.5rem 0;
+      padding: 0.75rem;
+      min-height: 100px;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .ad-container ins {
+      display: block;
+      width: 100%;
+      min-height: 60px;
+    }
+
+    /* ----- MAIN CARD (tool) ----- */
+    .tool-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.1), 0 5px 12px -4px rgba(0, 0, 0, 0.05);
+      padding: 2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Upload area */
+    .upload-area {
+      border: 3px dashed #cbd5e1;
+      border-radius: 24px;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border 0.2s, background 0.2s;
+      background: #f1f5f9;
+      margin-bottom: 2rem;
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: #0d6efd;
+      background: #eff6ff;
+    }
+
+    .upload-area p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-area small {
+      color: #64748b;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* Controls */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .slider-group label {
+      font-weight: 600;
+      color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .slider-group label span {
+      background: #e2e8f0;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #0d6efd;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0d6efd;
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(13, 110, 253, 0.4);
+      transition: 0.1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      background: #0b5ed7;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #f1f5f9;
+      color: #1e293b;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-primary {
+      background: #0d6efd;
+      color: white;
+      border: 1px solid #0d6efd;
+      box-shadow: 0 8px 16px -4px rgba(13, 110, 253, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0b5ed7;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -6px rgba(13, 110, 253, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none;
+    }
+
+    /* Preview section */
+    .preview-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .preview-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-box {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-label {
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-label span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #64748b;
+      background: #e2e8f0;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+    }
+
+    .img-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 14px;
+      min-height: 250px;
+      max-height: 350px;
+      padding: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #f1f5f9;
+    }
+
+    .img-preview img {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .file-info {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 0.5rem;
+      word-break: break-all;
+    }
+
+    /* Download link */
+    .download-area {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .download-link {
+      background: #10b981;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.15s;
+      box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.3);
+    }
+
+    .download-link:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -6px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Progress bar */
+    .progress-container {
+      width: 100%;
+      margin: 1rem 0;
+      display: none;
+    }
+
+    .progress-container.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0d6efd, #6610f2);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .progress-text {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 0.5rem;
+    }
+
+    /* Info badge */
+    .info-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 1rem;
+    }
+
+    /* utils */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <h1>🔍 Image Upscaler</h1>
+      <p class="subhead">Increase image resolution and improve quality in your browser — no uploads, 100% private. Supports JPG, PNG, WEBP.</p>
+    </header>
+
+    <!-- ========== AD SPACE (TOP) ========== -->
+    <!-- Google AdSense – Insert your ad unit ID inside data-ad-client -->
+    <div class="ad-container" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block; width:100%;"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" 
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- MAIN TOOL CARD -->
+    <div class="tool-card">
+      <!-- Upload -->
+      <div class="upload-area" id="dropZone">
+        <p>📁 Drag & drop an image here</p>
+        <small>or click to browse</small>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/jpg">
+      </div>
+
+      <!-- Sliders -->
+      <div class="controls">
+        <div class="slider-group">
+          <label for="scaleSlider">Upscale Factor <span id="scaleValue">2x</span></label>
+          <input type="range" id="scaleSlider" min="1" max="4" value="2" step="0.5">
+          <small style="color:#64748b;">1x = no change, 4x = maximum resolution increase</small>
+        </div>
+        <div class="slider-group">
+          <label for="sharpenSlider">Sharpening <span id="sharpenValue">50%</span></label>
+          <input type="range" id="sharpenSlider" min="0" max="100" value="50" step="1">
+          <small style="color:#64748b;">Enhances edges after upscaling for better detail</small>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Processing image...</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="upscaleBtn" disabled>
+          <span id="upscaleBtnText">🔍 Upscale Image</span>
+        </button>
+        <button class="btn" id="resetBtn">🔄 Reset</button>
+      </div>
+
+      <!-- Preview Section -->
+      <div class="preview-section">
+        <div class="preview-box">
+          <div class="preview-label">
+            Original <span id="originalSize">—</span>
+          </div>
+          <div class="img-preview" id="originalPreview">
+            <span style="color:#94a3b8;">No image selected</span>
+          </div>
+          <div class="file-info" id="originalFileName"></div>
+          <div class="info-badge hidden" id="originalDimensions"></div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-label">
+            Upscaled <span id="resultSize">—</span>
+          </div>
+          <div class="img-preview" id="resultPreview">
+            <span style="color:#94a3b8;">Upscaled image will appear here</span>
+          </div>
+          <div class="file-info" id="resultFileName"></div>
+          <div class="info-badge hidden" id="resultDimensions"></div>
+        </div>
+      </div>
+
+      <!-- Download -->
+      <div class="download-area">
+        <a id="downloadLink" class="download-link hidden" download="upscaled.png">⬇️ Download Upscaled Image</a>
+      </div>
+    </div>
+
+    <!-- ========== AD SPACE (BOTTOM) ========== -->
+    <div class="ad-container" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block; width:100%;"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="0987654321"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2025 Image Upscaler – Free online tool. All processing happens locally in your browser.</p>
+    </footer>
+  </div>
+
+  <!-- Google AdSense Script (replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener('load', function() {
+      try {
+        (adsbygoogle = window.adsbygoogle || []).push({});
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {
+        // AdSense may not be loaded yet
+      }
+    });
+  </script>
+
+  <!-- ====== MAIN JAVASCRIPT (Image Upscaling Logic) ====== -->
+  <script>
+    (function() {
+      "use strict";
+
+      // DOM elements
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+      const scaleSlider = document.getElementById('scaleSlider');
+      const scaleValue = document.getElementById('scaleValue');
+      const sharpenSlider = document.getElementById('sharpenSlider');
+      const sharpenValue = document.getElementById('sharpenValue');
+      const upscaleBtn = document.getElementById('upscaleBtn');
+      const upscaleBtnText = document.getElementById('upscaleBtnText');
+      const resetBtn = document.getElementById('resetBtn');
+      const originalPreview = document.getElementById('originalPreview');
+      const resultPreview = document.getElementById('resultPreview');
+      const originalSize = document.getElementById('originalSize');
+      const resultSize = document.getElementById('resultSize');
+      const originalFileName = document.getElementById('originalFileName');
+      const resultFileName = document.getElementById('resultFileName');
+      const originalDimensions = document.getElementById('originalDimensions');
+      const resultDimensions = document.getElementById('resultDimensions');
+      const downloadLink = document.getElementById('downloadLink');
+      const progressContainer = document.getElementById('progressContainer');
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+
+      // State
+      let originalFile = null;
+      let originalDataUrl = null;
+      let originalImage = null;
+      let originalWidth = 0;
+      let originalHeight = 0;
+      let resultBlob = null;
+      let lastResultUrl = null;
+      let isProcessing = false;
+
+      // ----- Helpers -----
+      function formatBytes(bytes) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      function updateProgress(percent, text) {
+        progressFill.style.width = percent + '%';
+        if (text) progressText.textContent = text;
+      }
+
+      function showProgress(show) {
+        if (show) {
+          progressContainer.classList.add('active');
+        } else {
+          progressContainer.classList.remove('active');
+        }
+      }
+
+      function updateUpscaleBtn() {
+        upscaleBtn.disabled = !(originalFile && originalDataUrl && !isProcessing);
+      }
+
+      function updateScaleLabel() {
+        scaleValue.textContent = scaleSlider.value + 'x';
+      }
+
+      function updateSharpenLabel() {
+        sharpenValue.textContent = sharpenSlider.value + '%';
+      }
+
+      scaleSlider.addEventListener('input', updateScaleLabel);
+      sharpenSlider.addEventListener('input', updateSharpenLabel);
+      updateScaleLabel();
+      updateSharpenLabel();
+
+      function resetAll() {
+        if (lastResultUrl) {
+          URL.revokeObjectURL(lastResultUrl);
+          lastResultUrl = null;
+        }
+        originalFile = null;
+        originalDataUrl = null;
+        originalImage = null;
+        resultBlob = null;
+        originalWidth = 0;
+        originalHeight = 0;
+        isProcessing = false;
+        fileInput.value = '';
+        originalPreview.innerHTML = '<span style="color:#94a3b8;">No image selected</span>';
+        resultPreview.innerHTML = '<span style="color:#94a3b8;">Upscaled image will appear here</span>';
+        originalSize.textContent = '—';
+        resultSize.textContent = '—';
+        originalFileName.textContent = '';
+        resultFileName.textContent = '';
+        originalDimensions.classList.add('hidden');
+        resultDimensions.classList.add('hidden');
+        downloadLink.classList.add('hidden');
+        downloadLink.href = '#';
+        upscaleBtn.disabled = true;
+        upscaleBtnText.textContent = '🔍 Upscale Image';
+        showProgress(false);
+      }
+
+      // ----- Load image from file -----
+      function loadImage(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          alert('Please select a valid image file.');
+          return;
+        }
+
+        if (file.size > 20 * 1024 * 1024) {
+          alert('File is larger than 20MB. Please choose a smaller image.');
+          return;
+        }
+
+        resetAll();
+        originalFile = file;
+        originalFileName.textContent = file.name;
+        originalSize.textContent = formatBytes(file.size);
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          originalDataUrl = e.target.result;
+          const img = new Image();
+          img.onload = function() {
+            originalImage = img;
+            originalWidth = img.width;
+            originalHeight = img.height;
+            originalPreview.innerHTML = '';
+            const previewImg = document.createElement('img');
+            previewImg.src = originalDataUrl;
+            previewImg.alt = 'Original image preview';
+            originalPreview.appendChild(previewImg);
+            originalDimensions.textContent = originalWidth + ' × ' + originalHeight + ' px';
+            originalDimensions.classList.remove('hidden');
+            updateUpscaleBtn();
+          };
+          img.onerror = function() {
+            alert('Could not load image. The file may be corrupted.');
+            resetAll();
+          };
+          img.src = originalDataUrl;
+        };
+        reader.onerror = function() {
+          alert('Error reading file.');
+          resetAll();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ----- Upload event listeners -----
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          loadImage(files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          loadImage(e.target.files[0]);
+        }
+      });
+
+      // ----- Upscaling Logic -----
+      // Uses stepwise scaling with high-quality image smoothing + optional unsharp mask.
+
+      function upscaleImage() {
+        if (!originalFile || !originalDataUrl || !originalImage || isProcessing) {
+          return;
+        }
+
+        const scale = parseFloat(scaleSlider.value); // 1 to 4
+        const sharpenAmount = parseInt(sharpenSlider.value, 10) / 100; // 0 to 1
+
+        if (scale === 1) {
+          alert('Please select an upscale factor greater than 1x.');
+          return;
+        }
+
+        isProcessing = true;
+        updateUpscaleBtn();
+        upscaleBtnText.innerHTML = '<span class="spinner"></span> Processing...';
+        showProgress(true);
+        updateProgress(0, 'Preparing image...');
+
+        setTimeout(() => {
+          try {
+            // Limit output dimensions for performance and memory safety
+            const MAX_OUTPUT_DIM = 6000;
+            let targetWidth = Math.round(originalWidth * scale);
+            let targetHeight = Math.round(originalHeight * scale);
+
+            if (targetWidth > MAX_OUTPUT_DIM || targetHeight > MAX_OUTPUT_DIM) {
+              const limitScale = Math.min(MAX_OUTPUT_DIM / targetWidth, MAX_OUTPUT_DIM / targetHeight);
+              targetWidth = Math.round(targetWidth * limitScale);
+              targetHeight = Math.round(targetHeight * limitScale);
+              alert('Output dimensions were capped at ' + MAX_OUTPUT_DIM + 'px for performance. Actual factor: ' +
+                    (targetWidth / originalWidth).toFixed(2) + 'x');
+            }
+
+            // Step 1: Create an intermediate canvas at original size with smoothing
+            const srcCanvas = document.createElement('canvas');
+            srcCanvas.width = originalWidth;
+            srcCanvas.height = originalHeight;
+            const srcCtx = srcCanvas.getContext('2d');
+            srcCtx.drawImage(originalImage, 0, 0, originalWidth, originalHeight);
+
+            updateProgress(15, 'Scaling image...');
+
+            // Step 2: Progressive stepwise upscaling (1.5x per step) for better quality
+            let currentWidth = originalWidth;
+            let currentHeight = originalHeight;
+            let currentCanvas = srcCanvas;
+
+            while (currentWidth < targetWidth * 0.99 || currentHeight < targetHeight * 0.99) {
+              const nextWidth = Math.min(Math.round(currentWidth * 1.5), targetWidth);
+              const nextHeight = Math.min(Math.round(currentHeight * 1.5), targetHeight);
+
+              const nextCanvas = document.createElement('canvas');
+              nextCanvas.width = nextWidth;
+              nextCanvas.height = nextHeight;
+              const nextCtx = nextCanvas.getContext('2d');
+              nextCtx.imageSmoothingEnabled = true;
+              nextCtx.imageSmoothingQuality = 'high';
+              nextCtx.drawImage(currentCanvas, 0, 0, nextWidth, nextHeight);
+
+              currentCanvas = nextCanvas;
+              currentWidth = nextWidth;
+              currentHeight = nextHeight;
+
+              updateProgress(15 + Math.round((currentWidth / targetWidth) * 50), 'Upscaling...');
+            }
+
+            updateProgress(70, 'Applying sharpening...');
+
+            // Step 3: Apply unsharp mask (sharpening) if requested
+            const finalCanvas = currentCanvas;
+            const finalCtx = finalCanvas.getContext('2d', { willReadFrequently: true });
+            const finalWidth = finalCanvas.width;
+            const finalHeight = finalCanvas.height;
+
+            if (sharpenAmount > 0.01) {
+              // Simple unsharp mask implementation
+              const imageData = finalCtx.getImageData(0, 0, finalWidth, finalHeight);
+              const data = imageData.data;
+              const output = new Uint8ClampedArray(data.length);
+
+              // Copy original
+              output.set(data);
+
+              // 3x3 blur kernel (approximate Gaussian)
+              const blurKernel = [
+                1/16, 2/16, 1/16,
+                2/16, 4/16, 2/16,
+                1/16, 2/16, 1/16
+              ];
+
+              // Compute blurred image
+              const blurred = new Uint8ClampedArray(data.length);
+              for (let y = 0; y < finalHeight; y++) {
+                for (let x = 0; x < finalWidth; x++) {
+                  let r = 0, g = 0, b = 0, a = 0, count = 0;
+                  for (let ky = -1; ky <= 1; ky++) {
+                    for (let kx = -1; kx <= 1; kx++) {
+                      const px = x + kx;
+                      const py = y + ky;
+                      if (px >= 0 && px < finalWidth && py >= 0 && py < finalHeight) {
+                        const idx = (py * finalWidth + px) * 4;
+                        const weight = blurKernel[(ky + 1) * 3 + (kx + 1)];
+                        r += data[idx] * weight;
+                        g += data[idx + 1] * weight;
+                        b += data[idx + 2] * weight;
+                        a += data[idx + 3] * weight;
+                      }
+                    }
+                  }
+                  const idx = (y * finalWidth + x) * 4;
+                  blurred[idx] = r;
+                  blurred[idx + 1] = g;
+                  blurred[idx + 2] = b;
+                  blurred[idx + 3] = a;
+                }
+              }
+
+              // Apply unsharp mask: result = original + amount * (original - blurred)
+              for (let i = 0; i < data.length; i += 4) {
+                output[i] = Math.min(255, Math.max(0, data[i] + sharpenAmount * (data[i] - blurred[i])));
+                output[i + 1] = Math.min(255, Math.max(0, data[i + 1] + sharpenAmount * (data[i + 1] - blurred[i + 1])));
+                output[i + 2] = Math.min(255, Math.max(0, data[i + 2] + sharpenAmount * (data[i + 2] - blurred[i + 2])));
+                // Preserve alpha
+                output[i + 3] = data[i + 3];
+              }
+
+              imageData.data.set(output);
+              finalCtx.putImageData(imageData, 0, 0);
+            }
+
+            updateProgress(90, 'Encoding final image...');
+
+            // Determine output type
+            const outputType = (originalFile.type === 'image/png') ? 'image/png' : 'image/jpeg';
+            const quality = outputType === 'image/jpeg' ? 0.92 : undefined;
+
+            finalCanvas.toBlob(function(blob) {
+              if (!blob) {
+                alert('Upscaling failed. Please try again.');
+                isProcessing = false;
+                updateUpscaleBtn();
+                upscaleBtnText.textContent = '🔍 Upscale Image';
+                showProgress(false);
+                return;
+              }
+
+              resultBlob = blob;
+              const resultUrl = URL.createObjectURL(blob);
+
+              resultPreview.innerHTML = '';
+              const resultImg = document.createElement('img');
+              resultImg.src = resultUrl;
+              resultImg.alt = 'Upscaled image preview';
+              resultPreview.appendChild(resultImg);
+
+              resultSize.textContent = formatBytes(blob.size);
+              const baseName = originalFile.name.replace(/\.[^/.]+$/, '');
+              const ext = outputType === 'image/png' ? '.png' : '.jpg';
+              resultFileName.textContent = baseName + '_upscaled' + ext;
+              resultDimensions.textContent = finalWidth + ' × ' + finalHeight + ' px';
+              resultDimensions.classList.remove('hidden');
+
+              downloadLink.href = resultUrl;
+              downloadLink.download = baseName + '_upscaled' + ext;
+              downloadLink.classList.remove('hidden');
+
+              if (lastResultUrl) {
+                URL.revokeObjectURL(lastResultUrl);
+              }
+              lastResultUrl = resultUrl;
+
+              updateProgress(100, 'Done!');
+              setTimeout(() => {
+                showProgress(false);
+                isProcessing = false;
+                updateUpscaleBtn();
+                upscaleBtnText.textContent = '🔍 Upscale Image';
+              }, 500);
+
+            }, outputType, quality);
+
+          } catch (err) {
+            console.error('Upscaling error:', err);
+            alert('An error occurred during upscaling. Please try again with smaller dimensions.');
+            isProcessing = false;
+            updateUpscaleBtn();
+            upscaleBtnText.textContent = '🔍 Upscale Image';
+            showProgress(false);
+          }
+        }, 100);
+      }
+
+      // ----- Button events -----
+      upscaleBtn.addEventListener('click', upscaleImage);
+
+      resetBtn.addEventListener('click', function() {
+        resetAll();
+        scaleSlider.value = 2;
+        sharpenSlider.value = 50;
+        updateScaleLabel();
+        updateSharpenLabel();
+      });
+
+      window.addEventListener('beforeunload', function() {
+        if (lastResultUrl) {
+          URL.revokeObjectURL(lastResultUrl);
+        }
+      });
+
+      // Initialize
+      resetAll();
+    })();
+  </script>
+</body>
+</html>
